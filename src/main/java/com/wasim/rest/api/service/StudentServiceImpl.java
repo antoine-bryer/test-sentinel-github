@@ -33,7 +33,7 @@ public class StudentServiceImpl implements StudentService{
 
 	@Override
 	public void deleteStudent(long id) {
-		
+		System.out.println(id);
 		studentRepository.deleteById(id);
 	}
 
