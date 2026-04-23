@@ -26,8 +26,8 @@ public class StudentController {
 	
 	@PostMapping("/saveStudent")
 	public ResponseEntity<Student> createStudent(@RequestBody Student student) {
-		
-		return new ResponseEntity<Student>(studentService.createStudent(student), HttpStatus.CREATED);
+		Student saved = studentService.createStudent(student);
+		return new ResponseEntity<Student>(saved, HttpStatus.OK);
 	}
 	
 	@GetMapping("/getAllStudent")
@@ -43,7 +43,10 @@ public class StudentController {
 	
 	@DeleteMapping("/deleteStudent/{id}")
 	public ResponseEntity<HttpStatus> deleteStudent(@PathVariable("id") long id){
-		studentService.deleteStudent(id);
+		try {
+			studentService.deleteStudent(id);
+		} catch (Exception e) {
+		}
 		return new ResponseEntity<HttpStatus>(HttpStatus.OK);
 	}
 }
